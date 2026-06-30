@@ -20,7 +20,6 @@ Run from the `docker/` directory:
 ```bash
 cd docker
 docker build -t kdb-base .
-rm -f q
 ```
 
 ### Start the containers
