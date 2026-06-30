@@ -1,0 +1,14 @@
+# Runtime qmamba install — populated on first container start
+docker/kdb-root/
+
+# Scratch files
+l64.zip
+docker/.env
+docker.md
+
+# Not for public repo
+CLAUDE.md
+src/discovery.q
+
+# Claude Code internal files
+.claude/

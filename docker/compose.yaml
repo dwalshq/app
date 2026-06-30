@@ -1,0 +1,50 @@
+# Environment variables common to all processes
+x-env: &env
+    environment:
+      - KDB_LICENSE_B64
+      - QPATH=/opt/kdb/mod/:/opt/root/lib/q/mod/:/app/src/
+
+networks:
+  kx:
+    name: kx
+    driver: bridge
+
+services:
+  q-rte:
+    image: kdb-base
+    ports:
+      - "5003:5003"
+    working_dir: /app/src
+    command: ["q", "rte.q", "-name", "rte"]
+    user: root
+    hostname: q-rte-0
+    container_name: q-rte-0
+    <<: *env
+    stdin_open: true
+    tty: true
+    volumes:
+      - ../src:/app/src
+      - ./kdb-root:/opt/root
+    networks:
+      - kx
+
+  q-feed:
+    image: kdb-base
+    ports:
+      - "5000:5000"
+    working_dir: /app/src
+    command: ["q", "feed.q", "-name", "feed"]
+    user: root
+    hostname: q-feed-0
+    container_name: q-feed-0
+    <<: *env
+    stdin_open: true
+    tty: true
+    volumes:
+      - ../src:/app/src
+      - ./kdb-root:/opt/root
+    networks:
+      - kx
+
+
+
