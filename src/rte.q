@@ -2,7 +2,7 @@
 
 // modules
 schema:   use`schema;
-discovery:use`discovery;
+if[`name in key .Q.opt .z.x; discovery:use`discovery];
 
 .logger:use`kx.log;
 .log:.logger.createLog[];

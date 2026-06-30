@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  QHOME: /opt/kdb
+  KDB_VERSION: 5.0.20260501
+  QMAMBA_VERSION: 0.0.1-alpha
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download q
+        run: |
+          sudo mkdir -p $QHOME
+          curl -s --fail-with-body -L \
+            https://portal.dl.kx.com/assets/raw/kdb-x/kdb-x/${{ env.KDB_VERSION }}/l64.zip \
+            -o /tmp/l64.zip
+          cd /tmp && unzip l64.zip
+          sudo mv l64/q $QHOME/q
+          sudo chmod +x $QHOME/q
+          echo "$QHOME" >> $GITHUB_PATH
+
+      - name: Write license
+        run: echo "${{ secrets.KDB_LICENSE_B64 }}" | base64 -d | sudo tee $QHOME/kc.lic > /dev/null
+
+      - name: Install qmamba
+        run: |
+          sudo mkdir -p $QHOME/mod
+          curl -fsSL \
+            https://github.com/KxSystems/qmamba/releases/download/${{ env.QMAMBA_VERSION }}/qmamba-l64.zip \
+            -o /tmp/qmamba.zip
+          cd /tmp && unzip qmamba.zip
+          cd qmamba && sudo ./install.sh $QHOME
+
+      - name: Install kx modules
+        run: |
+          sudo mkdir -p /opt/root
+          sudo chmod 777 /opt/root
+          export LD_LIBRARY_PATH="/opt/root/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+          QPATH=$QHOME/mod/ q -q << 'EOF'
+          qmamba: use `kx.qmamba;
+          qmamba.install (`SPECS`CHANNEL`YES`QUIET)!(("q-kx-log";"q-kx-test");("kx";"conda-forge");1;1);
+          exit 0
+          EOF
+
+      - name: Run tests
+        run: |
+          export LD_LIBRARY_PATH="/opt/root/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+          QPATH=/opt/root/lib/q/mod/:src/ q test.q
