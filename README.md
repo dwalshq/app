@@ -11,8 +11,7 @@ A kdb-x real-time engine with a synthetic data feed.
 
 ### Build the image
 
-!!! note "Install"
-     Below assumes you've installed kdb-x from the KX developer centre. This installs kdb-x plus kdb-x modules to a default location of `~/.kx`. 
+> **Note:** Below assumes you've installed kdb-x from the KX developer centre. This installs kdb-x plus kdb-x modules to a default location of `~/.kx`.
 
 A number of kdb-x modules are downloaded as part of the base image. These include qmamba, logging and printf
 
