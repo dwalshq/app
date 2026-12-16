@@ -6,8 +6,8 @@ l64.zip
 docker/.env
 docker.md
 
-# Not for public repo
-CLAUDE.md
-
 # Claude Code internal files
 .claude/
+
+# Local copy of kx-prom (stopgap until published)
+vendor/kx-prom/
