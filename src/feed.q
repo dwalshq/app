@@ -14,8 +14,17 @@ zx:.Q.opt .z.x;
 test_trade:enlist`time`sym`exch`size`price`side`id!(.z.p;`AAPL;`bbg;100;1.;`buy;0Ng);
 test_quote:enlist`time`sym`bid`bsize`ask`asize!(.z.p;`AAPL;1.;100;1.2;200);
 
+frst:first 1? 
+getTrade:{
+  s: frst `AAPL`GOOG`MSFT;
+  sd:frst `buy`sell;
+  ex:frst `bbg`reuters;
+  sz:100* frst 10;
+  px:frst 1.;
+  enlist`time`sym`exch`size`price`side`id!(.z.p;s;ex;sz;px;sd;0Ng)
+  }
 pubTrade:{
-  .h.rte(`upd;`trade; test_trade)
+  .h.rte(`upd;`trade; getTrade[])
   }
 pubQuote:{ 
   .h.rte(`upd;`quote; test_quote)
