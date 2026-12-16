@@ -2,7 +2,7 @@
 x-env: &env
     environment:
       - KDB_LICENSE_B64
-      - QPATH=/opt/kdb/mod/:/opt/root/lib/q/mod/:/app/src/
+      - QPATH=/opt/kdb/mod/:/opt/root/lib/q/mod/:/opt/kx-prom/modules/:/app/src/
 
 networks:
   kx:
@@ -25,6 +25,7 @@ services:
     volumes:
       - ../src:/app/src
       - ./kdb-root:/opt/root
+      - ../vendor/kx-prom/modules:/opt/kx-prom/modules
     networks:
       - kx
 
