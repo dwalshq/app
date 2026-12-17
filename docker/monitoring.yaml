@@ -1,0 +1,33 @@
+name: kx-monitoring
+# Prometheus and Grafana for the RTE metrics.
+# Joins the "kx" network created by compose.yaml, so start compose.yaml first:
+#   docker compose -f docker/compose.yaml up -d
+#   docker compose -f docker/monitoring.yaml up
+services:
+
+  prometheus:
+    image: prom/prometheus:v3.14.0
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - kx
+
+  grafana:
+    image: grafana/grafana:13.2.2
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-pass}
+    networks:
+      - kx
+
+networks:
+  kx:
+    external: true
+    name: kx
